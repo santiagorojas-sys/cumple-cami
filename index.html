@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños, Amiguita 🍕</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="rosita.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<body>
+
+<!-- ████  INTRO AUDIO  ████ -->
+<div id="videoIntro" class="video-intro-overlay">
+  <div class="ready-stars" id="readyStars"></div>
+
+  <!-- Solo audio, sin video visual -->
+  <audio id="introVideo" preload="auto" playsinline>
+    <source src="assets/videos/intro.mp4" type="video/mp4">
+  </audio>
+
+
+  <!-- Pantalla ¿Estás lista? -->
+  <div class="ready-screen" id="readyScreen">
+    <p class="ready-sub">Antes de empezar...</p>
+    <h2 class="ready-title">¿Estás lista? 🌸</h2>
+    <button class="ready-btn" id="readyBtn" onclick="startIntroVideo()">Sí ✨</button>
+  </div>
+
+  <!-- Pantalla visual mientras suena el audio -->
+  <div class="intro-visual" id="introVisual" style="display:none">
+    <div class="iv-particles" id="ivParticles"></div>
+    <div class="iv-center">
+      <div class="iv-heart">🤍</div>
+  <p class="iv-name">Buenos días mundo 🌍</p>
+      <p class="iv-date">19 · febrero · 2026</p>
+    </div>
+  </div>
+
+  <div class="video-intro-skip" onclick="skipIntro()">Saltar ⏭</div>
+</div>
+
+
+<!-- ████  INTRO  ████ -->
+<section id="sec-intro" ...>
+
+
+<!-- ████  INTRO  ████ -->
+<section id="sec-intro" class="page active">
+  <div class="stars-canvas" id="starsIntro"></div>
+  <div class="shooting-stars" id="shootingStars"></div>
+  <div class="intro-center">
+    <div class="pizza-float">🪨</div>
+    <h1 class="title-cursive glow-pink">Para la amiguita<br>más especial del mundo...</h1>
+    <p class="subtitle fade-in-delay">Hoy el universo celebra que existes ✨</p>
+    <div class="hearts-row">🤍 🌸 🤍 🌸 🤍</div>
+    <button class="btn-open" onclick="goTo('sec-bday')">Abrir tu regalo 🎁</button>
+  </div>
+  <div class="scroll-hint">▼</div>
+</section>
+
+<!-- ████  CUMPLEAÑOS  ████ -->
+<section id="sec-bday" class="page" style="display:none">
+  <div class="bday-bg"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="flowers-layer" id="flowersLayer"></div>
+  <div class="page-inner bday-inner">
+    <div class="hk-banner">
+      <span class="hk-icon">🎀</span><span class="hk-icon" style="animation-delay:.3s">🌸</span>
+      <span class="hk-icon" style="animation-delay:.6s">🎀</span><span class="hk-icon" style="animation-delay:.9s">🌸</span>
+      <span class="hk-icon" style="animation-delay:1.2s">🎀</span>
+    </div>
+    <div class="bday-card">
+      <p class="bday-tag">✨ 19 de Febrero · 2026 ✨</p>
+      <h1 class="bday-name">¡Feliz Cumpleaños,<br><span>Mi Camila!</span></h1>
+      <div class="age-badge">19 🎂</div>
+      <p class="bday-desc">Bajita, de ojos que podrían detener el tiempo<br>y un cabello que el viento siempre envidiará.<br><em>Siempre una diosa, aunque no siempre te lo creyeras.</em> 🌹</p>
+      <div class="photo-slot-big">
+       <img src="assets/fotos/principal.jpg" alt="Foto principal" class="foto-principal">
+
+      </div>
+    </div>
+    <button class="btn-next" onclick="goTo('sec-jorge')">Siguiente ✨</button>
+  </div>
+</section>
+
+<!-- ████  JORGE  ████ -->
+<section id="sec-jorge" class="page" style="display:none">
+  <div class="sky-full" id="skyFull"></div>
+  <div class="milky-way"></div>
+  <div class="page-inner jorge-inner">
+    <div class="jorge-top">
+      <div class="star-hero">⭐</div>
+      <h2 class="jorge-name">Jorge</h2>
+      <p class="jorge-tagline">Nuestra estrella. La bautizamos juntos.</p>
+    </div>
+    <div class="jorge-card">
+      <p>En algún punto del cielo hay una estrella que tiene nombre propio. La llamamos <strong>Jorge</strong> — era como nuestro hijo, nuestro pequeño punto en el universo que nos miraba desde arriba mientras construíamos algo hermoso aquí abajo.</p>
+      <p>Hoy, desde donde esté, Jorge brilla más fuerte que nunca para recordarte que eres alguien que merece todo el cielo. 🌌</p>
+      <p class="jorge-promise"><em>"Siempre te cuidará desde lejos... ✨"</em></p>
+    </div>
+   <div class="sky-photo-frame">
+  <div class="sky-video-wrap">
+    <video id="jorgeVideo" playsinline loop
+           style="width:100%; border-radius:16px; box-shadow:0 8px 40px rgba(100,80,200,.4);">
+      <source src="assets/videos/cielo.mp4" type="video/mp4">
+    </video>
+    <div class="sky-vid-btn" id="jorgePlayBtn" onclick="toggleGalVideo('jorgeVideo', this)">
+      <div class="sky-vid-hint">
+        <span class="sky-play-icon">▶</span>
+        <span class="sky-play-text">Toca para ver el cielo de Jorge 🌌</span>
+      </div>
+    </div>
+  </div>
+  <div class="star-label">← Jorge está ahí arriba ⭐</div>
+</div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-bday')">← Atrás</button>
+      <button class="btn-next" onclick="goTo('sec-timeline')">Siguiente 🍕</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ████  TIMELINE  ████ -->
+
+<section id="sec-timeline" class="page" style="display:none">
+  <div class="tl-bg"></div>
+  <div class="page-inner tl-inner">
+    <h2 class="section-heading">Nuestra Historia 🪨🤍</h2>
+    <p class="section-sub">Cada momento que vivimos juntos, guardado para siempre</p>
+    <div class="tl-wrap">
+
+  <div class="tl-block left" onclick="this.classList.toggle('open')">
+    <div class="tl-node">🌃</div>
+    <div class="tl-card">
+      <h3>El primer diciembre</h3>
+      <p class="tl-preview">Una terraza, una videollamada...</p>
+      <div class="tl-full">
+        <p>Estabas donde tu primo el último día de noviembre, yo en mi casa. Pero igual recibimos la navidad juntos — por videollamada, desde esa terraza que se volvió el lugar más importante del mundo para mí. Cada día que te veía en esa pantalla, me enamoraba más de ti.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+  <div class="tl-block right" onclick="this.classList.toggle('open')">
+    <div class="tl-node">🍕</div>
+    <div class="tl-card">
+      <h3>El día de velitas y los llaveros</h3>
+      <p class="tl-preview">Una pizza y una hamburguesa que lo dijeron todo...</p>
+      <div class="tl-full">
+        <p>Volviste y pasamos el día de velitas juntos. Conocí a tu familia. Y tú me diste un regalo que nunca voy a olvidar: dos llaveritos — una pizza que eras tú, una hamburguesa que era yo. Desde esa noche no pude dormir sin abrazar esa pizzita como si fuera a ti.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+  <div class="tl-block left" onclick="this.classList.toggle('open')">
+    <div class="tl-node">🗺️</div>
+    <div class="tl-card">
+      <h3>Colombia desde tu lado</h3>
+      <p class="tl-preview">Aventuras por el país contigo...</p>
+      <div class="tl-full">
+        <p>Acompañar a tu papá a trabajar se convirtió en las mejores aventuras. Conocí lugares que nunca habría conocido solo. Pero lo que hacía todo especial no era el lugar — eras tú, a mi lado, descubriendo el mundo conmigo.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+  <div class="tl-block right" onclick="this.classList.toggle('open')">
+    <div class="tl-node">💪</div>
+    <div class="tl-card">
+      <h3>Cuando fuiste la más valiente</h3>
+      <p class="tl-preview">Hubo una época difícil, pero tú ganaste...</p>
+      <div class="tl-full">
+        <p>Hubo una época difícil, pero tú seguiste. Y eso siempre me pareció increíble. Verte volver a sonreír fue de mis momentos favoritos, porque ahí recordé que tu luz no se apaga: solo se está preparando para brillar más fuerte.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+  <div class="tl-block left" onclick="this.classList.toggle('open')">
+    <div class="tl-node">👫</div>
+    <div class="tl-card">
+      <h3>El grupito</h3>
+      <p class="tl-preview">Ese grupito de locos que se volvió tuyo...</p>
+      <div class="tl-full">
+        <p>Te presenté a mis amigos y de repente eran los tuyos también. Verte rodeada de personas que te cuidaban y querían era lo más bonito. Esos días de aventuras en grupo son de los recuerdos que más me hacen sonreír.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+  <div class="tl-block right" onclick="this.classList.toggle('open')">
+    <div class="tl-node">🤍</div>
+    <div class="tl-card">
+      <h3>El adiós más bonito</h3>
+      <p class="tl-preview">A veces querer bonito es saber soltar...</p>
+      <div class="tl-full">
+        <p>A veces querer bonito también es saber soltar sin rencor. Me quedé con lo bueno, con lo aprendido y con el orgullo de haberte visto crecer. Siempre quise lo mejor para ti, y eso no cambia.</p>
+      </div>
+      <span class="tl-tap">Toca para leer más ↓</span>
+    </div>
+  </div>
+
+</div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-jorge')">← Atrás</button>
+      <button class="btn-next" onclick="goTo('sec-gallery')">Siguiente 📸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ████  GALERÍA  ████ -->
+<section id="sec-gallery" class="page" style="display:none">
+  <div class="gallery-bg"></div>
+  <div class="page-inner gallery-inner">
+    <h2 class="section-heading">Nuestros Momentos 📸</h2>
+    <p class="section-sub">Toca cada polaroid para verlo en grande 🌸</p>
+    <div class="polaroid-grid">
+      <div class="polaroid"        onclick="openLB('assets/fotos/foto1.jpg')"><div class="pol-img"><img src="assets/fotos/foto1.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>📸</div>'" alt=""/></div><p>🍕 Nosotros</p></div>
+      <div class="polaroid tilt-r" onclick="openLB('assets/fotos/foto2.jpg')"><div class="pol-img"><img src="assets/fotos/foto2.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>🌸</div>'" alt=""/></div><p>🌸 Tú</p></div>
+      <div class="polaroid tilt-l" onclick="openLB('assets/fotos/foto3.jpg')"><div class="pol-img"><img src="assets/fotos/foto3.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>🌻</div>'" alt=""/></div><p>🌻 Aventura</p></div>
+      <div class="polaroid tilt-r" onclick="openLB('assets/fotos/foto4.jpg')"><div class="pol-img"><img src="assets/fotos/foto4.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>🪨</div>'" alt=""/></div><p>🪨 El grupito</p></div>
+      <div class="polaroid tilt-l" onclick="openLB('assets/fotos/foto5.jpg')"><div class="pol-img"><img src="assets/fotos/foto5.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>⭐</div>'" alt=""/></div><p>⭐ Jorge nos mira</p></div>
+      <div class="polaroid"        onclick="openLB('assets/fotos/foto6.jpg')"><div class="pol-img"><img src="assets/fotos/foto6.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>🤍</div>'" alt=""/></div><p>🤍 Siempre</p></div>
+      <div class="polaroid tilt-r" onclick="openLB('assets/fotos/foto7.jpg')"><div class="pol-img"><img src="assets/fotos/foto7.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>🌺</div>'" alt=""/></div><p>🌺 Un día lindo</p></div>
+      <div class="polaroid tilt-l" onclick="openLB('assets/fotos/foto8.jpg')"><div class="pol-img"><img src="assets/fotos/foto8.jpg" onerror="this.parentNode.innerHTML='<div class=ph-pol>💕</div>'" alt=""/></div><p>💕 Para siempre</p></div>
+    </div>
+    <div class="video-wrap">
+      <h3 class="vid-title">🎥 Un momento en video</h3>
+      <div class="vid-frame">
+        <video controls class="vid-player" id="vid1"><source src="assets/videos/video1.mp4" type="video/mp4"></video>
+        <div class="vid-overlay" id="vidOverlay1" onclick="playVid('vid1','vidOverlay1')"><div class="play-btn">▶</div></div>
+      </div>
+    </div>
+    <div id="lightbox" onclick="closeLB()"><div class="lb-inner"><img id="lb-img" src="" alt=""/><p class="lb-close">✕ Toca para cerrar</p></div></div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-timeline')">← Atrás</button>
+      <button class="btn-next" onclick="goTo('sec-game')">¡Al juego! 🎮</button>
+    </div>
+  </div>
+</section>
+
+<!-- ████  JUEGO  ████ -->
+<section id="sec-game" class="page" style="display:none">
+  <div class="game-bg"></div>
+  <div class="page-inner game-inner">
+    <h2 class="section-heading">El Loquito y las Piedritas 🪨</h2>
+    <p class="section-sub">¡El loquito tiene que atrapar todas las piedritas!<br><small>← → en teclado · toca los botones en celular</small></p>
+    <div class="game-hud">
+      <div class="hud-item">❤️ <span id="lives">❤️❤️❤️</span></div>
+      <div class="hud-item">⭐ <span id="score">0</span> pts</div>
+      <div class="hud-item">🎯 Nivel <span id="level">1</span></div>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="420" height="480"></canvas>
+      <div class="game-overlay active" id="gOverlay">
+        <div class="gOverlay-box">
+          <div class="go-emoji">🪨🪨🪨</div>
+          <p id="go-msg">El loquito está listo para atrapar a su amiguita piedrita 🥰</p>
+          <button class="btn-play" id="btnPlay" onclick="startGame()">¡Jugar! 🎮</button>
+        </div>
+      </div>
+    </div>
+    <div class="touch-controls">
+      <button class="touch-btn" id="leftBtn">◀</button>
+      <button class="touch-btn" id="rightBtn">▶</button>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-gallery')">← Atrás</button>
+      <button class="btn-next" onclick="goTo('sec-19')">Siguiente 🎡</button>
+    </div>
+  </div>
+</section>
+
+<!-- ████  19 RAZONES  ████ -->
+<section id="sec-19" class="page" style="display:none">
+  <div class="reasons-bg"></div>
+  <div class="page-inner reasons-inner">
+    <h2 class="section-heading">19 razones por las que siempre te voy a "odiar" 😤💗</h2>
+    <p class="section-sub">(Sarcasmo… porque en realidad es puro amor.)<br><small>Toca "Girar" y deja que salga una razón al azar ✨</small></p>
+    <div class="roulette-wrap">
+      <div class="roulette-card" id="reasonCard">
+        <div class="rc-top">🪨🤍</div>
+        <div class="rc-title" id="reasonTitle">Lista para girar…</div>
+        <div class="rc-text" id="reasonText">Cuando salga una razón, léela despacio.<br>Es de esas que se quedan.</div>
+        <div class="rc-footer">"Te amaré tanto más…"</div>
+      </div>
+      <div class="roulette-controls">
+        <button class="btn-next" id="spinBtn" onclick="spinReason()">Girar 🎡</button>
+        <button class="btn-back" onclick="resetReasons()">Reiniciar 🔄</button>
+      </div>
+      <div class="progress-pill" id="reasonProgress">0 / 19</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-game')">← Atrás</button>
+      <button class="btn-next" onclick="goTo('sec-letter')">Siguiente 💌</button>
+    </div>
+  </div>
+</section>
+
+<!-- ████  CARTA  ████ -->
+<section id="sec-letter" class="page" style="display:none">
+  <div class="letter-bg"></div>
+  <div class="stars-canvas" id="starsLetter"></div>
+  <div class="page-inner letter-inner">
+    <div class="envelope-wrap" id="envWrap">
+      <div class="env-scene" id="envScene" onclick="openEnv()">
+        <div class="env-top"></div>
+        <div class="env-body">
+          <div class="env-seal">💌</div>
+          <p>Para: <strong>Amiguita 🪨</strong></p>
+          <p class="env-hint">Toca para abrir</p>
+        </div>
+      </div>
+    </div>
+    <div class="letter-reveal" id="letterReveal">
+      <div class="letter-sheet">
+        <div class="letter-deco-top">🌸 · · · 🌸 · · · 🌸</div>
+        <p class="l-date">19 de febrero, 2026</p>
+        <p class="l-greeting">Amiguita,</p>
+        <p>Hoy cumples 19 años y yo aquí, intentando encontrar las palabras exactas para decirte todo lo que eres — como siempre me ha pasado contigo.</p>
+        <p>Desde el día que nos conocimos y éramos solo <em>"nuevo amiguito y nueva amiguita"</em>, algo en mí supo que eras especial. Luego llegaron las piedritas y el loquito que las recoge, y con eso quedó todo dicho. 🪨🤍</p>
+        <p>Te vi brillar, te vi apagarte un poco, y te vi volver a brillar más fuerte que antes. En todo ese camino, lo único que quise siempre fue verte bien. Hubo cosas que hice desde el silencio, desde lejos, desde el querer bien.</p>
+        <p>Me llevo lo mejor de todo. La terraza de ese primer diciembre, los llaveritos de pizza y hamburguesa, los viajes, el grupito, a Jorge brillando en el cielo, y sobre todo esos besos al final de los cuales me llenabas los cachetes de aire y me hacías reír como nadie más ha podido.</p>
+        <p>Este cumpleaños es diferente. Es mi <strong>último adiós</strong> — de verdad esta vez. No porque te quiera menos, sino porque así es como se quiere bien. Desde lejos, pero siempre.</p>
+        <div class="promise-box"><p>💍 <strong>Estaré en el día más feliz de tu vida,<br>aunque sea desde el último rincón del mundo.</strong></p></div>
+        <p>Siempre serás mi amiguita. Siempre seré tu loquito. Y donde sea que esté, cuando suene <em>Acuérdate de Mí</em>, la cantaré como si fuera para ti — porque siempre lo será.</p>
+      
+        <div class="letter-sign"><p>Con todo el cariño del universo,</p><p class="sign-name">Tu loquito 🪨🤍</p><p class="sign-emojis">🍕 🪨 🤍 🤎 ⭐ 🌸</p></div>
+        <div class="letter-deco-bot">· · · 🌸 · · ·</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo('sec-19')">← Atrás</button>
+      <button class="btn-next replay-btn" onclick="goTo('sec-rosita')">Sorpresa final 🍓✨</button>
+    </div>
+  </div>
+</section>
+
+<!-- ████  ROSITA FRESITA  ████ -->
+<section id="sec-rosita" class="page" style="display:none">
+  <div class="rosita-bg"></div>
+  <div class="rosita-stage" id="rositaStage">
+    <!-- TV -->
+    <div class="tv-wrap" id="tvWrap">
+      <div class="tv-body">
+        <div class="tv-screen" id="tvScreen">
+          <div class="tv-glitch-lines"></div>
+          <div class="tv-static-text">📺</div>
+        </div>
+        <div class="tv-knobs"><div class="tv-knob"></div><div class="tv-knob"></div></div>
+        <div class="tv-legs"><div class="tv-leg"></div><div class="tv-leg"></div></div>
+      </div>
+      <div class="tv-crack" id="tvCrack"></div>
+    </div>
+    <!-- Suelo -->
+    <div class="ground-strip">
+      <div class="mushroom" style="left:8%">🍄</div>
+      <div class="mushroom" style="left:22%">🍄</div>
+      <div class="mushroom" style="left:38%">🍄</div>
+      <div class="mushroom" style="left:55%">🍄</div>
+      <div class="mushroom" style="left:70%">🍄</div>
+      <div class="mushroom" style="left:85%">🍄</div>
+      <div class="flower-dec" style="left:14%">🌸</div>
+      <div class="flower-dec" style="left:30%">🌼</div>
+      <div class="flower-dec" style="left:47%">🌺</div>
+      <div class="flower-dec" style="left:63%">🌸</div>
+      <div class="flower-dec" style="left:78%">🌼</div>
+    </div>
+    <!-- Rosita -->
+    <img src="assets/stickers/rosita.png" id="rositaSprite" class="rosita-sprite" alt="Rosita Fresita" onerror="this.style.display='none'"/>
+    <div class="rosita-fallback" id="rositaFallback">🍓</div>
+    <!-- Estela -->
+    <div class="petal-trail" id="petalTrail"></div>
+    <!-- Burbuja -->
+    <div class="speech-bubble" id="speechBubble">
+      <div class="bubble-emoji" id="bubbleEmoji">🌸</div>
+      <p class="bubble-text" id="bubbleText"></p>
+      <button class="btn-bubble-next" onclick="rositaNext()">Continuar →</button>
+    </div>
+    <!-- Despedida loquito -->
+    <div class="loquito-farewell" id="loquitoFarewell">
+      <div class="loquito-frame">
+        <img src="assets/stickers/loquito.png" alt="El loquito" onerror="this.style.fontSize='4rem';this.style.background='none';"/>
+      </div>
+      <div class="loquito-msg">
+        <p>"Hasta aquí te acompañé, mi niña.</p>
+        <p>Ahora continúa, cumple tus sueños.</p>
+        <p>Gracias por todo.</p>
+        <p>Te amaré tanto más... siempre." 🤍</p>
+        <button class="btn-bubble-next" onclick="rositaGlitchFinal()">Ver tu sorpresa ✨</button>
+      </div>
+    </div>
+    <!-- Glitch final -->
+    <div class="final-glitch-overlay" id="finalGlitch">
+      <div class="fg-noise"></div>
+      <div class="fg-lines"></div>
+      <div class="fg-message">
+        <div class="fg-emoji-row">🌸 🎂 🌸</div>
+        <h1 class="fg-title">¡Feliz Cumpleaños,<br>Mi pami!<br></h1>
+        <p class="fg-sub">19 años de ser la persona más especial del universo ✨</p>
+        <div class="fg-confetti" id="fgConfetti"></div>
+        <button class="btn-bubble-next" style="margin-top:1.5rem;position:relative;z-index:102" onclick="reiniciarTodo()">Volver al inicio 🌸</button>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STICKERS LAYER ===== -->
+<div id="stickersLayer" class="stickers-layer" aria-hidden="true"></div>
+
+<!-- ===== AUDIO ===== -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="assets/audio/acuerdate-de-mi.mp3" type="audio/mpeg">
+</audio>
+<audio id="spinSound" preload="auto">
+  <source src="assets/audio/spin.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== MUSIC FAB ===== -->
+<div class="music-fab" id="musicFab" onclick="toggleMusic()" title="Música">
+  <span id="musicIcon">🔇</span>
+  <span class="music-label">Acuérdate de Mí</span>
+</div>
+<div class="nota-final" id="notaFinal">
+  <div class="nota-scroll">
+    <div class="nota-deco-top">🌸 ✨ 🌸</div>
+    <div class="nota-body">
+      <p>Este es mi regalo, esta vez no es algo material porque no estoy, pero espero y sea algo que te alegre un momentico.</p>
+      <p>No debes responder si no quieres, pero pues como dice Morat... el cumpleaños es la excusa perfecta para volverte a hablar.</p>
+      <p>Siento que esta vez sí me funcionó. Es mi última excusa...</p>
+      <p>Que tengas un increíble día niña, y una muy linda vida.</p>
+      <p><em>Nos vemos ahí, en el día más feliz de tu vida... 🤍</em></p>
+    </div>
+    <div class="nota-deco-bot">🌷 💗 🌷</div>
+    <button class="btn-bubble-next nota-btn" onclick="cerrarNota()">Cerrar 🌸</button>
+  </div>
+</div>
+<div class="cupon-overlay" id="cuponOverlay">
+ <div class="cupon-card">
+  <div class="cupon-top">🎟️ CUPÓN ÚNICO · NO TRANSFERIBLE 🎟️</div>
+  <div class="cupon-body">
+    <div class="cupon-titulo">Un Abrazo Largo</div>
+    <div class="cupon-sub">Es el último. Úsalo con responsabilidad. 🤍</div>
+    <div class="cupon-palabra">✦ AMIGUITA ✦</div>
+    <div class="cupon-aviso">Para cobrarlo dí la palabra clave. Guárdalo bien, no habrá otro.</div>
+
+  </div>
+  <div class="cupon-corte">- - - - - - - - - - - - - - -</div>
+  <button class="btn-bubble-next cupon-btn" onclick="guardarCupon()">Lo guardo muy bien 🌸</button>
+</div>
+
+
+<script src="script.js"></script>
+<script src="game.js"></script>
+<script src="rosita.js"></script>
+</body>
+</html>

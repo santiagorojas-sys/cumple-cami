@@ -1,0 +1,353 @@
+
+
+/* ======================================================
+   ROSITA FRESITA — SECCIÓN ANIMADA
+====================================================== */
+#sec-rosita {
+  background: linear-gradient(180deg, #ffd6f0 0%, #ffe8b8 60%, #c8f0b0 100%);
+  overflow: hidden;
+}
+.rosita-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(255,200,230,.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 10%, rgba(255,240,150,.5) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 80%, rgba(180,240,160,.5) 0%, transparent 50%);
+}
+
+/* --- Stage --- */
+.rosita-stage {
+  position: relative;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+}
+
+/* --- TV --- */
+.tv-wrap {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  z-index: 10;
+  transition: all .6s ease;
+}
+.tv-wrap.hidden { opacity: 0; transform: translate(-50%,-60%) scale(.5); pointer-events:none; }
+
+.tv-body {
+  width: 220px;
+  background: linear-gradient(145deg, #444, #222);
+  border-radius: 18px;
+  padding: 12px 16px 8px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);
+  position: relative;
+}
+.tv-screen {
+  width: 100%; height: 140px;
+  background: #001008;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid #111;
+  box-shadow: inset 0 0 20px rgba(0,200,100,.2);
+}
+.tv-screen.glitching { animation: tvGlitch .08s infinite; }
+@keyframes tvGlitch {
+  0%   { filter: hue-rotate(0deg)   saturate(1)   brightness(1); }
+  20%  { filter: hue-rotate(90deg)  saturate(3)   brightness(1.4); transform: translateX(3px); }
+  40%  { filter: hue-rotate(180deg) saturate(.5)  brightness(.8); transform: translateX(-2px); }
+  60%  { filter: hue-rotate(270deg) saturate(2)   brightness(1.2); transform: translateX(1px); }
+  80%  { filter: hue-rotate(45deg)  saturate(1.5) brightness(1); transform: translateX(-1px); }
+  100% { filter: hue-rotate(0deg)   saturate(1)   brightness(1); transform: none; }
+}
+
+.tv-glitch-lines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(0,255,100,.08) 3px, rgba(0,255,100,.08) 4px
+  );
+  pointer-events: none;
+}
+.tv-static-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  animation: staticFloat 1s ease-in-out infinite;
+}
+@keyframes staticFloat {
+  0%,100% { transform: scale(1) rotate(-2deg); opacity: .9; }
+  50%     { transform: scale(1.1) rotate(2deg); opacity: 1; }
+}
+
+.tv-knobs {
+  display: flex; gap: 8px; justify-content: flex-end;
+  margin-top: 6px; padding-right: 4px;
+}
+.tv-knob {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #888, #333);
+  border: 2px solid #555;
+}
+.tv-legs { display: flex; justify-content: space-between; padding: 0 20px; }
+.tv-leg {
+  width: 14px; height: 20px;
+  background: #333; border-radius: 0 0 4px 4px;
+}
+
+/* Crack en pantalla */
+.tv-crack {
+  position: absolute; top: 8px; left: 8px;
+  width: 204px; height: 156px;
+  pointer-events: none; z-index: 11;
+  opacity: 0; transition: opacity .3s;
+}
+.tv-crack.show { opacity: 1; }
+.tv-crack::before, .tv-crack::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,.9);
+  clip-path: polygon(50% 0%, 48% 40%, 55% 45%, 42% 100%, 44% 55%, 37% 50%);
+  width: 60px; height: 100px;
+  top: 20px; left: 70px;
+  box-shadow: 0 0 8px rgba(255,255,255,.8);
+}
+.tv-crack::after {
+  clip-path: polygon(50% 0%, 55% 35%, 62% 38%, 40% 100%, 45% 60%, 52% 55%);
+  left: 95px;
+}
+
+/* --- Ground --- */
+.ground-strip {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100px;
+  background: linear-gradient(180deg, #90e060 0%, #60c030 100%);
+  border-top: 4px solid #50b020;
+}
+.ground-strip::before {
+  content: '';
+  position: absolute;
+  top: -16px; left: 0; right: 0; height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    #70d040 0px, #70d040 20px,
+    #60c030 20px, #60c030 40px
+  );
+  border-radius: 12px 12px 0 0;
+}
+.mushroom {
+  position: absolute; bottom: 70px; font-size: 1.6rem;
+  animation: mushroomBob 2s ease-in-out infinite;
+}
+.mushroom:nth-child(2) { animation-delay: .3s; }
+.mushroom:nth-child(3) { animation-delay: .6s; }
+.mushroom:nth-child(4) { animation-delay: .9s; }
+.mushroom:nth-child(5) { animation-delay: 1.2s; }
+.mushroom:nth-child(6) { animation-delay: 1.5s; }
+@keyframes mushroomBob {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%     { transform: translateY(-5px) scale(1.05); }
+}
+.flower-dec {
+  position: absolute; bottom: 72px; font-size: 1.1rem;
+  animation: flowerSway 3s ease-in-out infinite;
+}
+@keyframes flowerSway {
+  0%,100% { transform: rotate(-8deg); }
+  50%     { transform: rotate(8deg); }
+}
+
+/* --- Rosita sprite --- */
+.rosita-sprite {
+  position: absolute;
+  bottom: 120px;         /* un poco más arriba */
+  width: 140px; height: 140px;  /* MÁS GRANDE */
+  object-fit: contain;
+  left: -160px;          /* empieza más a la izquierda */
+  z-index: 20;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,.3));  /* sombra más dramática */
+  transition: left 1.2s cubic-bezier(.25,.46,.45,.94);
+  image-rendering: crisp-edges;
+}
+
+
+/* Petal trail */
+.petal-trail { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+.petal {
+  position: absolute;
+  font-size: 1rem;
+  animation: petalFall 1.5s ease-out forwards;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(40px) rotate(180deg); opacity: 0; }
+}
+
+/* --- Speech bubble --- */
+.speech-bubble {
+  position: absolute;
+  bottom: 260px;
+  background: #fff;
+  border: 4px solid #ff85b3;
+  border-radius: 24px;
+  padding: 1.6rem 1.8rem 1.2rem;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(255,133,179,.3);
+  z-index: 30;
+  opacity: 0;
+  transform: scale(.8) translateY(10px);
+  transition: all .4s cubic-bezier(.34,1.56,.64,1);
+  pointer-events: none;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -18px; left: 30px;
+  width: 0; height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 18px solid #ff85b3;
+}
+.speech-bubble.show {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: all;
+}
+.bubble-emoji { font-size: 1.8rem; margin-bottom: .4rem; }
+.bubble-text  {
+  color: #4a1a3a; font-size: .9rem; line-height: 1.7;
+  margin-bottom: .8rem; font-style: italic;
+}
+.btn-bubble-next {
+  background: linear-gradient(135deg, #ff85b3, #ce93d8);
+  color: #fff; border: none;
+  padding: .5rem 1.5rem; border-radius: 60px;
+  font-size: .9rem; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255,133,179,.4);
+  transition: transform .2s;
+}
+.btn-bubble-next:hover { transform: scale(1.06); }
+
+/* --- Loquito farewell --- */
+.loquito-farewell {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+  background: rgba(255,240,248,.92);
+  backdrop-filter: blur(6px);
+}
+.loquito-farewell.show { opacity: 1; pointer-events: all; }
+
+.loquito-frame {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ff85b3;
+  box-shadow: 0 0 0 4px rgba(255,133,179,.3), 0 8px 30px rgba(0,0,0,.2);
+}
+.loquito-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.loquito-msg {
+  max-width: 320px;
+  background: #fff;
+  border: 2px solid rgba(255,133,179,.4);
+  border-radius: 20px;
+  padding: 1.5rem 1.8rem;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  color: #4a1a3a;
+  line-height: 2;
+  box-shadow: 0 8px 30px rgba(255,133,179,.2);
+}
+.loquito-msg button { margin-top: 1rem; font-family: 'Nunito', sans-serif; }
+
+/* --- Final glitch overlay --- */
+.final-glitch-overlay {
+  position: absolute; inset: 0; z-index: 100;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+  background: #000;
+}
+.final-glitch-overlay.show { opacity: 1; pointer-events: all; }
+
+.fg-noise {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+  animation: noiseAnim .1s steps(1) infinite;
+}
+@keyframes noiseAnim {
+  0%   { transform: translate(0,0); }
+  20%  { transform: translate(-2px,1px); }
+  40%  { transform: translate(2px,-1px); }
+  60%  { transform: translate(-1px,2px); }
+  80%  { transform: translate(1px,-2px); }
+  100% { transform: translate(0,0); }
+}
+
+.fg-lines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent 0, transparent 2px,
+    rgba(255,133,179,.04) 2px, rgba(255,133,179,.04) 4px
+  );
+}
+
+.fg-message {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .8s ease .5s, transform .8s ease .5s;
+  text-align: center;
+}
+.final-glitch-overlay.ready .fg-message { opacity: 1; transform: scale(1); }
+
+.fg-emoji-row { font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: .5rem; }
+.fg-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: #fff;
+  text-shadow: 0 0 30px #ff85b3, 0 0 60px #ff85b3, 0 0 100px #ce93d8;
+  line-height: 1.2; margin-bottom: 1rem;
+  animation: titlePulse 2s ease-in-out infinite;
+}
+@keyframes titlePulse {
+  0%,100% { text-shadow: 0 0 30px #ff85b3, 0 0 60px #ff85b3; }
+  50%     { text-shadow: 0 0 50px #ff85b3, 0 0 100px #ff85b3, 0 0 140px #ce93d8; }
+}
+.fg-sub {
+  color: rgba(255,214,232,.9); font-size: 1rem; margin-bottom: 2rem;
+}
+.fg-confetti { position: absolute; inset: 0; pointer-events: none; z-index: 101; }
+.fg-cp {
+  position: absolute;
+  border-radius: 3px;
+  animation: fgFall linear forwards;
+}
+@keyframes fgFall {
+  0%   { transform: translateY(-20px) rotate(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* --- Responsive --- */
+@media (max-width:480px) {
+  .tv-body { width: 180px; }
+  .tv-screen { height: 115px; }
+  .rosita-sprite { width: 72px; height: 72px; }
+  .speech-bubble { max-width: 240px; font-size: .85rem; }
+  .fg-title { font-size: 2.2rem; }
+  .loquito-msg { font-size: 1.1rem; }
+}
